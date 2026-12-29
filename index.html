@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta Digital · El Kiosko Sabor a Merengue (Yopal)</title>
+  <meta name="description" content="Conoce nuestra carta de merengones, merengadas, tortas, obleas, malteadas y postres caseros en Yopal. Carrera 23 # 18-06.">
+  <link rel="icon" type="image/png" href="img/icono.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Carta Digital · El Kiosko Sabor a Merengue">
+  <meta property="og:description" content="Merengones, merengadas, tortas, obleas, malteadas y postres caseros en Yopal. Carrera 23 # 18-06.">
+  <meta property="og:url" content="https://enlaweb-previews.github.io/kiosko-merengue/">
+  <meta property="og:image" content="https://enlaweb-previews.github.io/kiosko-merengue/img/og-carta.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-card">
+      <div class="logo-wrap">
+        <img src="img/logo.png" alt="Logo El Kiosko Sabor a Merengue">
+      </div>
+      <p class="hero-script">Nuestro Menú</p>
+      <h1>El Kiosko Sabor a Merengue</h1>
+      <p class="hero-sub">Los mejores merengones, merengadas y postres caseros en Yopal</p>
+      <span class="cinta-hero">Elige tu favorito y pídelo a quien te atiende</span>
+    </div>
+  </header>
+
+  <nav class="nav-sticky" aria-label="Categorías de la carta">
+    <div class="nav-inner">
+      <input id="buscador" class="buscador" type="search" placeholder="Buscar en la carta" autocomplete="off">
+      <div id="chips" class="chips"></div>
+    </div>
+  </nav>
+
+  <main class="contenedor">
+    <div id="carta"></div>
+
+    <section class="info-local" aria-label="Ubicación y reseñas">
+      <h2>Visítanos en Yopal</h2>
+      <p id="dir-local">Carrera 23 # 18-06, Yopal, Casanare</p>
+      <a id="link-resena" class="btn-resena" href="https://search.google.com/local/writereview?placeid=ChIJ6yAlOwATa44REJY0jWlbII4" target="_blank" rel="noopener">
+        <span>★</span>
+        <span>Déjanos tu reseña en Google</span>
+      </a>
+    </section>
+
+    <p class="nota-ilustrativa">Imágenes ilustrativas de referencia. Precios en pesos colombianos (COP).</p>
+  </main>
+
+  <footer class="footer-firma">
+    <hr>
+    <a href="https://enlaweb.click" target="_blank" rel="noopener">
+      <span style="color:#BDBFB6;">Desarrollo web por</span>
+      <img src="img/logo-dotc.png" alt="enlaweb.click" style="height:26px;width:26px;display:block;object-fit:contain;">
+      <strong style="font-size:17px;"><span style="color:#F3F0E6;">enlaweb</span><span style="color:#E5C527;">.click</span></strong>
+    </a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

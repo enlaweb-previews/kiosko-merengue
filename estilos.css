@@ -1,0 +1,410 @@
+:root {
+  --lima: #8EC63F;
+  --lima-osc: #71A828;
+  --lima-suave: #F3F9E8;
+  --cafe: #4A3222;
+  --cafe-osc: #322015;
+  --naranja: #F25C22;
+  --naranja-osc: #D94812;
+  --crema: #FFFDF8;
+  --texto: #352419;
+  --gris: #6D5B4E;
+  --borde: #E5E8DB;
+  --sombra: 0 8px 24px rgba(50, 32, 21, 0.08);
+  --radio: 18px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--crema);
+  color: var(--texto);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero inspirado en la carta física */
+.hero {
+  background: linear-gradient(160deg, var(--lima) 0%, #7BB82D 100%);
+  color: #fff;
+  padding: 14px 16px 18px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  box-shadow: 0 10px 28px rgba(74, 50, 34, 0.14);
+}
+.hero-card {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.logo-wrap {
+  overflow: hidden;
+  width: 138px;
+  height: 138px;
+  margin: 0 auto 6px;
+  background: #fff;
+  border-radius: 50%;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(50, 32, 21, 0.16);
+}
+.logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* El PNG del logo trae mucho margen blanco: se amplía para llenar el círculo */
+  transform: scale(1.72);
+}
+.hero-script {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.35rem;
+  color: #FFF7D6;
+  margin: 0 0 2px;
+  text-shadow: 0 1px 4px rgba(50, 32, 21, 0.25);
+}
+.hero h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  margin: 0 0 5px;
+  color: var(--cafe-osc);
+  letter-spacing: 0.3px;
+}
+.hero-sub {
+  margin: 0 auto 10px;
+  max-width: 480px;
+  font-size: 0.96rem;
+  color: #fff;
+  font-weight: 700;
+}
+.cinta-hero {
+  display: inline-block;
+  background: var(--naranja);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 7px 18px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(242, 92, 34, 0.35);
+}
+
+/* Barra pegajosa de categorías y buscador */
+.nav-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 253, 248, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borde);
+  padding: 10px 12px;
+}
+.nav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.buscador {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #D9DFC8;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--texto);
+  margin-bottom: 8px;
+}
+.buscador:focus {
+  outline: none;
+  border-color: var(--lima-osc);
+  box-shadow: 0 0 0 3px rgba(142, 198, 63, 0.22);
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  border: 1.5px solid #D9DFC8;
+  background: #fff;
+  color: var(--cafe);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 500;
+  font-size: 0.88rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.chip.activo {
+  background: var(--cafe);
+  color: #fff;
+  border-color: var(--cafe);
+}
+
+/* Contenido principal */
+.contenedor {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 14px 30px;
+}
+.seccion {
+  margin-bottom: 28px;
+}
+.seccion-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed rgba(142, 198, 63, 0.55);
+}
+.seccion-titulo {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.42rem;
+  margin: 0;
+  color: var(--cafe);
+}
+.seccion-nota {
+  font-size: 0.84rem;
+  color: var(--gris);
+  background: var(--lima-suave);
+  padding: 5px 11px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Grilla de productos */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 680px) {
+  .grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 350px) {
+  .grilla { grid-template-columns: 1fr; }
+}
+
+.tarjeta {
+  background: #fff;
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+}
+.foto-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #F4F5EE;
+  overflow: hidden;
+}
+.foto-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cinta-precio {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: var(--naranja);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 0.96rem;
+  padding: 4px 11px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(50, 32, 21, 0.28);
+}
+.cinta-especial {
+  background: #C93A0C;
+}
+.cuerpo {
+  padding: 11px 12px 13px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.prod-nombre {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.03rem;
+  margin: 0 0 4px;
+  color: var(--cafe-osc);
+  line-height: 1.2;
+}
+.prod-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--gris);
+  flex: 1;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lima-suave);
+  color: var(--cafe);
+  border: 1px solid #D7E8B6;
+}
+.nota-eventos {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--cafe);
+  background: #FFF6E8;
+  border-left: 4px solid var(--naranja);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+/* Adicionales */
+.lista-adic {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .lista-adic { grid-template-columns: repeat(2, 1fr); }
+}
+.adic-item {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 13px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.adic-nombre {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--cafe-osc);
+}
+.tag-ejemplo {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #8A5A00;
+  background: #FFF3D1;
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.adic-precio {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  color: #fff;
+  background: var(--naranja);
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+/* Bloque ubicación y reseña Google */
+.info-local {
+  background: var(--cafe);
+  color: #fff;
+  border-radius: 22px;
+  padding: 20px 18px;
+  text-align: center;
+  margin-top: 12px;
+  box-shadow: var(--sombra);
+}
+.info-local h2 {
+  font-family: 'Fredoka', sans-serif;
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  color: #C7ED8C;
+}
+.info-local p {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  color: #F4EDE4;
+}
+.btn-resena {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: var(--cafe-osc);
+  text-decoration: none;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 0.96rem;
+  padding: 11px 20px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+}
+.nota-ilustrativa {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--gris);
+  margin: 16px 0 4px;
+}
+
+/* Footer obligatorio enlaweb.click */
+.footer-firma {
+  background: var(--cafe-osc);
+  text-align: center;
+  padding: 18px 12px 22px;
+  margin-top: 18px;
+}
+.footer-firma hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  margin: 0 auto 14px;
+  max-width: 90%;
+}
+.footer-firma a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.vacio {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--gris);
+  font-weight: 700;
+}
+
+.nota-ejemplo-adic {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: #6B4A12;
+  background: #FFF8E6;
+  border: 1px dashed #E2B85A;
+  border-radius: 10px;
+  padding: 7px 11px;
+}
