@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🔒 Panel de Meseros · El Kiosko Sabor a Merengue</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../img/icono.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🔒 Panel de Meseros · El Kiosko Sabor a Merengue">
+  <meta property="og:description" content="Acceso privado con PIN para toma y edición de pedidos por mesa.">
+  <meta property="og:url" content="https://enlaweb-previews.github.io/kiosko-merengue/mesero/">
+  <meta property="og:image" content="https://enlaweb-previews.github.io/kiosko-merengue/img/og-mesero.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mesero.css">
+</head>
+<body>
+  <!-- Pantalla de PIN -->
+  <section id="vista-pin" class="pin-wrap">
+    <div class="pin-card">
+      <img class="pin-logo" src="../img/logo.png" alt="El Kiosko Sabor a Merengue">
+      <span class="pin-badge">🔒 PANEL DE MESEROS</span>
+      <h1>Toma de Pedidos</h1>
+      <p class="pin-sub">Ingresa el PIN de 4 dígitos para abrir las mesas</p>
+      <div id="pin-dots" class="pin-dots"><span></span><span></span><span></span><span></span></div>
+      <div id="pin-err" class="pin-err" role="alert"></div>
+      <div id="teclado" class="teclado">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="C" class="k-sec">Borrar</button><button type="button" data-k="0">0</button><button type="button" data-k="B" class="k-sec">⌫</button>
+      </div>
+      <p class="pin-demo">Demo: PIN <strong>0000</strong></p>
+    </div>
+  </section>
+
+  <!-- App Mesero -->
+  <div id="vista-app" class="app oculto">
+    <header class="topbar">
+      <div class="topbar-izq">
+        <img src="../img/logo.png" alt="Logo">
+        <div>
+          <div class="topbar-tit">Panel de Meseros</div>
+          <div id="estado-red" class="pill-red online">En línea</div>
+        </div>
+      </div>
+      <div class="topbar-der">
+        <button id="btn-sync" type="button" class="btn-mini oculto">Sincronizar</button>
+        <button id="btn-recargar" type="button" class="btn-mini" title="Actualizar">↻</button>
+        <button id="btn-salir" type="button" class="btn-mini">Salir</button>
+      </div>
+    </header>
+
+    <div class="barra-mesero">
+      <label for="sel-mesero">Atiende:</label>
+      <select id="sel-mesero"></select>
+    </div>
+
+    <!-- Vista 1: Mesas -->
+    <main id="sec-mesas" class="contenido">
+      <div class="sec-head">
+        <h2>Mesas del local</h2>
+        <span id="resumen-mesas" class="badge-info"></span>
+      </div>
+      <div id="grid-mesas" class="grid-mesas"></div>
+    </main>
+
+    <!-- Vista 2: Pedido de una mesa -->
+    <main id="sec-pedido" class="contenido oculto">
+      <div class="pedido-head">
+        <button id="btn-volver-mesas" type="button" class="btn-volver">← Mesas</button>
+        <div>
+          <h2 id="tit-mesa">Mesa 1</h2>
+          <div id="sub-mesa" class="sub-mesa"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Ítems del pedido</h3>
+          <button id="btn-agregar-item" type="button" class="btn-primario btn-sm">+ Agregar producto</button>
+        </div>
+        <div id="lista-items" class="lista-items"></div>
+        <div class="totales-box">
+          <div class="tot-row"><span>Productos</span><strong id="tot-sub">$0</strong></div>
+          <div class="tot-row"><span>Adicionales</span><strong id="tot-adic">$0</strong></div>
+          <div class="tot-row tot-final"><span>Total mesa</span><strong id="tot-final">$0</strong></div>
+        </div>
+        <div class="acciones-pedido">
+          <button id="btn-guardar-pedido" type="button" class="btn-secundario">Guardar pedido</button>
+          <button id="btn-abrir-cobro" type="button" class="btn-naranja">Cobrar mesa</button>
+        </div>
+        <button id="btn-cancelar-mesa" type="button" class="btn-link-peligro oculto">Cancelar pedido de esta mesa</button>
+      </div>
+    </main>
+
+    <footer class="footer-firma">
+      <hr>
+      <a href="https://enlaweb.click" target="_blank" rel="noopener">
+        <span style="color:#BDBFB6;">Desarrollo web por</span>
+        <img src="../img/logo-dotc.png" alt="enlaweb.click" style="height:26px;width:26px;display:block;object-fit:contain;">
+        <strong style="font-size:17px;"><span style="color:#F3F0E6;">enlaweb</span><span style="color:#E5C527;">.click</span></strong>
+      </a>
+    </footer>
+  </div>
+
+  <!-- Modal Agregar / Editar Ítem -->
+  <div id="modal-item" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-item-tit">Agregar producto</h3>
+        <button type="button" class="btn-cerrar" data-cerrar="modal-item">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="bloque-selector-prod">
+          <input id="buscar-prod" type="search" class="campo" placeholder="Buscar producto...">
+          <div id="cats-prod" class="chips-mini"></div>
+          <div id="lista-prods-pick" class="prods-pick"></div>
+        </div>
+
+        <div id="bloque-config-item" class="oculto">
+          <div class="prod-sel-bar">
+            <div>
+              <strong id="cfg-nombre"></strong>
+              <div id="cfg-precio-base" class="muted"></div>
+            </div>
+            <button id="btn-cambiar-prod" type="button" class="btn-mini-claro">Cambiar</button>
+          </div>
+
+          <div id="cfg-pres-wrap" class="campo-grupo oculto">
+            <label>Presentación</label>
+            <div id="cfg-pres-opts" class="opts-row"></div>
+          </div>
+
+          <div id="cfg-sabor-wrap" class="campo-grupo oculto">
+            <label>Sabor</label>
+            <div id="cfg-sabor-opts" class="opts-row"></div>
+          </div>
+
+          <div class="campo-grupo">
+            <label>Cantidad</label>
+            <div class="cant-ctrl">
+              <button type="button" id="cant-menos">−</button>
+              <span id="cant-val">1</span>
+              <button type="button" id="cant-mas">+</button>
+            </div>
+          </div>
+
+          <div id="cfg-frutas-wrap" class="campo-grupo oculto">
+            <label>Cambiar o quitar fruta / ingrediente</label>
+            <div id="cfg-ingr-base" class="ingr-lista"></div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="cfg-cambios">Resumen de cambios de fruta (editable)</label>
+            <input id="cfg-cambios" type="text" class="campo" placeholder="Ej: Sin kiwi, cambiar fresa por mango">
+          </div>
+
+          <div class="campo-grupo">
+            <label>Adicionales (suman al total)</label>
+            <div id="cfg-adicionales" class="adic-grid"></div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="cfg-nota">Nota para cocina (opcional)</label>
+            <input id="cfg-nota" type="text" class="campo" placeholder="Ej: Poca crema, servir de último">
+          </div>
+
+          <div class="modal-resumen">
+            <span>Subtotal ítem:</span>
+            <strong id="cfg-subtotal">$0</strong>
+          </div>
+          <button id="btn-confirmar-item" type="button" class="btn-primario btn-full">Confirmar ítem</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cobrar Mesa -->
+  <div id="modal-cobro" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="cobro-tit">Cobrar Mesa</h3>
+        <button type="button" class="btn-cerrar" data-cerrar="modal-cobro">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="cobro-detalle" class="cobro-detalle"></div>
+        <div class="cobro-total">Total a cobrar: <strong id="cobro-total-val">$0</strong></div>
+
+        <div class="campo-grupo">
+          <label>Medio de pago</label>
+          <div class="opts-row">
+            <button type="button" class="opt-btn activo" data-medio="Nequi/Llave">Nequi / Llave</button>
+            <button type="button" class="opt-btn" data-medio="Efectivo">Efectivo</button>
+            <button type="button" class="opt-btn" data-medio="Mixto">Mixto</button>
+          </div>
+        </div>
+
+        <div id="cobro-mixto-wrap" class="campo-grupo oculto">
+          <label for="cobro-efectivo">Valor recibido en Efectivo ($)</label>
+          <input id="cobro-efectivo" type="number" min="0" step="500" class="campo" placeholder="0">
+          <div class="muted" style="margin-top:6px;">Resto por Nequi / Llave: <strong id="cobro-nequi-calc">$0</strong></div>
+        </div>
+
+        <button id="btn-confirmar-cobro" type="button" class="btn-naranja btn-full">Confirmar cobro</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast oculto"></div>
+
+  <script src="../config.js"></script>
+  <script src="mesero.js"></script>
+</body>
+</html>
